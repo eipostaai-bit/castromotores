@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Castro Motores | Pecas para motores diesel</title>
+    <meta
+      name="description"
+      content="Pecas, componentes e lubrificantes para motores diesel em Ananindeua-PA."
+    />
+    <style>
+      :root {
+        --black: #070707;
+        --ink: #111111;
+        --panel: #181818;
+        --yellow: #f7bd12;
+        --yellow-2: #ffd54a;
+        --white: #ffffff;
+        --muted: #bdbdbd;
+        --line: rgba(255, 255, 255, 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background: var(--black);
+        color: var(--white);
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      .topbar {
+        align-items: center;
+        backdrop-filter: blur(18px);
+        background: rgba(7, 7, 7, 0.9);
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        justify-content: space-between;
+        left: 0;
+        padding: 14px clamp(16px, 5vw, 72px);
+        position: fixed;
+        right: 0;
+        top: 0;
+        z-index: 10;
+      }
+
+      .brand {
+        align-items: center;
+        display: flex;
+        gap: 14px;
+      }
+
+      .brand img {
+        background: #000;
+        border-radius: 6px;
+        height: 58px;
+        object-fit: contain;
+        width: 118px;
+      }
+
+      .brand span {
+        color: var(--muted);
+        display: block;
+        font-size: 0.78rem;
+        font-weight: 700;
+        margin-top: 2px;
+        text-transform: uppercase;
+      }
+
+      .brand strong {
+        display: block;
+        font-size: 1rem;
+        text-transform: uppercase;
+      }
+
+      nav {
+        display: flex;
+        gap: 22px;
+      }
+
+      nav a {
+        color: #e8e8e8;
+        font-size: 0.82rem;
+        font-weight: 800;
+        text-transform: uppercase;
+      }
+
+      .btn {
+        align-items: center;
+        border-radius: 6px;
+        display: inline-flex;
+        font-size: 0.84rem;
+        font-weight: 900;
+        justify-content: center;
+        min-height: 48px;
+        padding: 0 22px;
+        text-transform: uppercase;
+        transition: transform 220ms ease, filter 220ms ease;
+      }
+
+      .btn:hover {
+        filter: brightness(1.08);
+        transform: translateY(-2px);
+      }
+
+      .btn.primary {
+        background: var(--yellow);
+        color: var(--black);
+      }
+
+      .btn.outline {
+        border: 1px solid rgba(255, 255, 255, 0.36);
+        color: var(--white);
+      }
+
+      .hero {
+        align-items: center;
+        background:
+          linear-gradient(90deg, rgba(0, 0, 0, 0.96) 0%, rgba(0, 0, 0, 0.82) 36%, rgba(0, 0, 0, 0.28) 68%),
+          linear-gradient(180deg, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.68)),
+          url("assets/foto-da-capa.png");
+        background-position: center right;
+        background-size: cover;
+        display: grid;
+        grid-template-columns: minmax(0, 0.75fr) minmax(260px, 1fr);
+        min-height: 94vh;
+        padding: 132px clamp(16px, 5vw, 72px) 56px;
+      }
+
+      .hero-content {
+        max-width: 720px;
+      }
+
+      .eyebrow {
+        color: var(--yellow);
+        font-size: 0.82rem;
+        font-weight: 900;
+        letter-spacing: 0;
+        margin: 0 0 16px;
+        text-transform: uppercase;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      h1 {
+        font-size: clamp(2.7rem, 6vw, 5.7rem);
+        line-height: 0.94;
+        margin-bottom: 24px;
+        text-transform: uppercase;
+      }
+
+      h2 {
+        font-size: clamp(2rem, 4.5vw, 3.6rem);
+        line-height: 1;
+        margin-bottom: 16px;
+        text-transform: uppercase;
+      }
+
+      .hero p:not(.eyebrow),
+      .section-lead,
+      .split p,
+      .contact p {
+        color: var(--muted);
+        font-size: 1.04rem;
+        line-height: 1.65;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-top: 32px;
+      }
+
+      .stats {
+        background: var(--yellow);
+        color: var(--black);
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .stat {
+        padding: 28px clamp(16px, 4vw, 54px);
+      }
+
+      .stat strong {
+        display: block;
+        font-size: 1.08rem;
+        text-transform: uppercase;
+      }
+
+      .stat span {
+        display: block;
+        line-height: 1.45;
+        margin-top: 8px;
+      }
+
+      section {
+        padding: 86px clamp(16px, 5vw, 72px);
+      }
+
+      .section-head {
+        display: grid;
+        gap: 24px;
+        grid-template-columns: minmax(0, 0.9fr) minmax(280px, 0.65fr);
+        margin-bottom: 36px;
+      }
+
+      .section-head .section-lead {
+        margin-top: 22px;
+      }
+
+      .products {
+        background: #101010;
+      }
+
+      .product-track {
+        display: grid;
+        gap: 18px;
+        grid-auto-columns: minmax(265px, 320px);
+        grid-auto-flow: column;
+        overflow-x: auto;
+        padding-bottom: 22px;
+        scroll-snap-type: x mandatory;
+      }
+
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        overflow: hidden;
+        scroll-snap-align: start;
+        transition: border-color 240ms ease, box-shadow 240ms ease, transform 240ms ease;
+      }
+
+      .card:hover {
+        border-color: rgba(247, 189, 18, 0.62);
+        box-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
+        transform: translateY(-6px);
+      }
+
+      .card-image {
+        aspect-ratio: 4 / 5;
+        background: #050505;
+        overflow: hidden;
+      }
+
+      .card-image img {
+        height: 100%;
+        object-fit: cover;
+        width: 100%;
+      }
+
+      .card-body {
+        padding: 18px;
+      }
+
+      .card-body p {
+        color: var(--yellow);
+        font-size: 0.78rem;
+        font-weight: 900;
+        margin-bottom: 10px;
+        text-transform: uppercase;
+      }
+
+      .card-body h3 {
+        font-size: 1.5rem;
+        margin-bottom: 10px;
+      }
+
+      .card-body span {
+        color: var(--muted);
+        display: block;
+        line-height: 1.5;
+        min-height: 48px;
+      }
+
+      .card-body a {
+        border-top: 1px solid var(--line);
+        color: var(--yellow);
+        display: block;
+        font-weight: 900;
+        margin-top: 18px;
+        padding-top: 16px;
+        text-transform: uppercase;
+      }
+
+      .engines-grid,
+      .apps-grid,
+      .reviews-grid {
+        display: grid;
+        gap: 18px;
+      }
+
+      .engines-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .engine {
+        background: linear-gradient(145deg, #181818, #0d0d0d);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 34px 24px;
+        transition: border-color 240ms ease, transform 240ms ease;
+      }
+
+      .engine:hover {
+        border-color: rgba(247, 189, 18, 0.62);
+        transform: translateY(-5px);
+      }
+
+      .engine strong {
+        display: block;
+        font-size: clamp(1.8rem, 3vw, 3rem);
+      }
+
+      .engine span {
+        color: var(--yellow);
+        display: block;
+        font-size: 0.82rem;
+        font-weight: 900;
+        margin-top: 8px;
+        text-transform: uppercase;
+      }
+
+      .split {
+        align-items: center;
+        background: linear-gradient(90deg, rgba(247, 189, 18, 0.12), transparent 42%), #171717;
+        display: grid;
+        gap: 46px;
+        grid-template-columns: minmax(0, 0.8fr) minmax(320px, 0.86fr);
+      }
+
+      .lubricants-image {
+        border: 1px solid rgba(247, 189, 18, 0.32);
+        border-radius: 8px;
+        overflow: hidden;
+      }
+
+      .apps-grid,
+      .reviews-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .app-item,
+      .review {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 28px;
+      }
+
+      .app-item {
+        font-size: 1.15rem;
+        font-weight: 900;
+        min-height: 132px;
+      }
+
+      .cta {
+        align-items: center;
+        background: var(--yellow);
+        color: var(--black);
+        display: flex;
+        gap: 28px;
+        justify-content: space-between;
+      }
+
+      .cta .eyebrow {
+        color: var(--black);
+      }
+
+      .cta h2 {
+        margin-bottom: 0;
+        max-width: 870px;
+      }
+
+      .cta .btn {
+        background: var(--black);
+        color: var(--white);
+        flex: 0 0 auto;
+      }
+
+      .reviews-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .stars {
+        color: var(--yellow);
+        margin-bottom: 18px;
+      }
+
+      .review p {
+        color: #eeeeee;
+        line-height: 1.65;
+      }
+
+      .contact {
+        display: grid;
+        grid-template-columns: minmax(0, 0.72fr) minmax(320px, 1fr);
+        padding: 0;
+      }
+
+      .contact-info {
+        background: #151515;
+        padding: 72px clamp(16px, 5vw, 72px);
+      }
+
+      .contact a {
+        color: var(--yellow);
+        font-weight: 900;
+      }
+
+      iframe {
+        border: 0;
+        min-height: 440px;
+        width: 100%;
+      }
+
+      footer {
+        align-items: center;
+        border-top: 1px solid var(--line);
+        display: flex;
+        justify-content: space-between;
+        padding: 30px clamp(16px, 5vw, 72px);
+      }
+
+      footer span {
+        color: var(--muted);
+        display: block;
+        margin-top: 6px;
+      }
+
+      .whatsapp {
+        align-items: center;
+        background: #25d366;
+        border-radius: 999px;
+        bottom: 22px;
+        box-shadow: 0 14px 40px rgba(0, 0, 0, 0.38);
+        color: #03190b;
+        display: inline-flex;
+        font-size: 0.86rem;
+        font-weight: 900;
+        justify-content: center;
+        min-height: 54px;
+        padding: 0 22px;
+        position: fixed;
+        right: 22px;
+        text-transform: uppercase;
+        z-index: 12;
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(26px);
+        transition: opacity 720ms ease, transform 720ms ease;
+      }
+
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media (max-width: 980px) {
+        .topbar {
+          align-items: flex-start;
+          flex-direction: column;
+          position: absolute;
+        }
+
+        nav {
+          flex-wrap: wrap;
+          gap: 14px 18px;
+        }
+
+        .hero,
+        .section-head,
+        .split,
+        .contact {
+          grid-template-columns: 1fr;
+        }
+
+        .hero {
+          background-position: center;
+          padding-top: 220px;
+        }
+
+        .stats,
+        .engines-grid,
+        .apps-grid,
+        .reviews-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .cta,
+        footer {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .topbar {
+          padding: 14px 16px;
+        }
+
+        nav {
+          display: none;
+        }
+
+        .brand img {
+          height: 52px;
+          width: 104px;
+        }
+
+        .topbar .btn,
+        .hero-actions,
+        .hero-actions .btn,
+        .cta .btn {
+          width: 100%;
+        }
+
+        .hero {
+          min-height: auto;
+          padding: 154px 16px 50px;
+        }
+
+        h1 {
+          font-size: 2.45rem;
+        }
+
+        section {
+          padding: 62px 16px;
+        }
+
+        .stats,
+        .engines-grid,
+        .apps-grid,
+        .reviews-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .product-track {
+          grid-auto-columns: minmax(252px, 88vw);
+        }
+
+        .contact-info {
+          padding: 56px 16px;
+        }
+
+        footer {
+          padding-bottom: 96px;
+        }
+
+        .whatsapp {
+          bottom: 16px;
+          left: 16px;
+          right: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#inicio">
+        <img src="assets/logo-castro-motores.jpeg" alt="Castro Motores" />
+        <div>
+          <strong>Castro Motores</strong>
+          <span>Pecas para motores diesel</span>
+        </div>
+      </a>
+      <nav>
+        <a href="#produtos">Produtos</a>
+        <a href="#motores">Motores</a>
+        <a href="#lubrificantes">Lubrificantes</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <a class="btn primary" href="https://wa.me/5591988881771">Orcamento</a>
+    </header>
+
+    <main>
+      <section class="hero" id="inicio">
+        <div class="hero-content">
+          <p class="eyebrow">Pecas e componentes para motores diesel</p>
+          <h1>A peca certa para o seu motor esta aqui.</h1>
+          <p>
+            Atendimento especializado para identificar componentes, confirmar a
+            aplicacao correta e agilizar seu orcamento pelo WhatsApp.
+          </p>
+          <div class="hero-actions">
+            <a class="btn primary" href="https://wa.me/5591988881771">Solicitar orcamento</a>
+            <a class="btn outline" href="#produtos">Ver produtos</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="stats reveal">
+        <div class="stat">
+          <strong>Atendimento tecnico</strong>
+          <span>Envie foto, codigo ou identificacao do motor.</span>
+        </div>
+        <div class="stat">
+          <strong>Linhas pesadas</strong>
+          <span>KTA19, NTA855, KTA38, KTA50 e outras aplicacoes diesel.</span>
+        </div>
+        <div class="stat">
+          <strong>Compra por orcamento</strong>
+          <span>Catalogo visual com atendimento direto pelo WhatsApp.</span>
+        </div>
+      </section>
+
+      <section class="products reveal" id="produtos">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Produtos em destaque</p>
+            <h2>Componentes para pronta consulta</h2>
+          </div>
+          <p class="section-lead">
+            Cards reais das pecas para o cliente localizar o item e chamar a
+            equipe da Castro Motores sem complicacao.
+          </p>
+        </div>
+
+        <div class="product-track">
+          <article class="card reveal"><div class="card-image"><img src="assets/bico-injetor-kta19.png" alt="Bico injetor KTA19" /></div><div class="card-body"><p>KTA19</p><h3>Bico Injetor</h3><span>Precisao para motores de alta demanda.</span><a href="https://wa.me/5591988881771">Fazer orcamento</a></div></article>
+          <article class="card reveal"><div class="card-image"><img src="assets/motor-partida-24v.png" alt="Motor de partida 24V" /></div><div class="card-body"><p>24V</p><h3>Motor de Partida</h3><span>Partida forte para operacao pesada.</span><a href="https://wa.me/5591988881771">Fazer orcamento</a></div></article>
+          <article class="card reveal"><div class="card-image"><img src="assets/alternador-24v.png" alt="Alternador 24V" /></div><div class="card-body"><p>24V</p><h3>Alternador</h3><span>Energia estavel para o conjunto.</span><a href="https://wa.me/5591988881771">Fazer orcamento</a></div></article>
+          <article class="card reveal"><div class="card-image"><img src="assets/turbina-nta855.png" alt="Turbina NTA855" /></div><div class="card-body"><p>NTA855</p><h3>Turbina</h3><span>Performance e resposta para o motor.</span><a href="https://wa.me/5591988881771">Fazer orcamento</a></div></article>
+          <article class="card reveal"><div class="card-image"><img src="assets/painel-instrumentos.png" alt="Painel de instrumentos" /></div><div class="card-body"><p>Controle</p><h3>Painel de Instrumentos</h3><span>Controle visual para operacao segura.</span><a href="https://wa.me/5591988881771">Fazer orcamento</a></div></article>
+          <article class="card reveal"><div class="card-image"><img src="assets/curva-nta855.png" alt="Curva NTA855" /></div><div class="card-body"><p>NTA855</p><h3>Curva</h3><span>Componente selecionado por aplicacao.</span><a href="https://wa.me/5591988881771">Fazer orcamento</a></div></article>
+          <article class="card reveal"><div class="card-image"><img src="assets/jogo-bicos-nta855.png" alt="Jogo de bicos NTA855" /></div><div class="card-body"><p>NTA855</p><h3>Jogo de Bicos</h3><span>Conjunto pronto para manutencao.</span><a href="https://wa.me/5591988881771">Fazer orcamento</a></div></article>
+          <article class="card reveal"><div class="card-image"><img src="assets/kit-motor-kta19.png" alt="Kit motor KTA19" /></div><div class="card-body"><p>KTA19</p><h3>Kit Motor</h3><span>Solucao completa para revisao.</span><a href="https://wa.me/5591988881771">Fazer orcamento</a></div></article>
+          <article class="card reveal"><div class="card-image"><img src="assets/oleo-15w40-20l.png" alt="Oleo 15W-40 20L" /></div><div class="card-body"><p>20L</p><h3>Oleo 15W-40</h3><span>Protecao para trabalho severo.</span><a href="https://wa.me/5591988881771">Fazer orcamento</a></div></article>
+        </div>
+      </section>
+
+      <section class="reveal" id="motores">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Linhas de motores</p>
+            <h2>Encontre por aplicacao</h2>
+          </div>
+          <p class="section-lead">
+            Um caminho direto para quem ja sabe a linha do motor e precisa
+            consultar disponibilidade com rapidez.
+          </p>
+        </div>
+        <div class="engines-grid">
+          <a class="engine" href="https://wa.me/5591988881771"><strong>KTA19</strong><span>Consultar pecas</span></a>
+          <a class="engine" href="https://wa.me/5591988881771"><strong>NTA855</strong><span>Consultar pecas</span></a>
+          <a class="engine" href="https://wa.me/5591988881771"><strong>KTA38</strong><span>Consultar pecas</span></a>
+          <a class="engine" href="https://wa.me/5591988881771"><strong>KTA50</strong><span>Consultar pecas</span></a>
+        </div>
+      </section>
+
+      <section class="split reveal" id="lubrificantes">
+        <div>
+          <p class="eyebrow">Lubrificantes</p>
+          <h2>Linha completa para motores e maquinas</h2>
+          <p>
+            Alem das pecas, a Castro Motores tambem pode apresentar opcoes de
+            oleos e lubrificantes para operacoes diesel e equipamentos de uso
+            severo.
+          </p>
+          <a class="btn primary" href="https://wa.me/5591988881771">Cotar lubrificantes</a>
+        </div>
+        <div class="lubricants-image">
+          <img src="assets/linha-lubrificantes.png" alt="Linha completa de oleos e lubrificantes" />
+        </div>
+      </section>
+
+      <section class="reveal">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Aplicacoes</p>
+            <h2>Para diferentes operacoes diesel</h2>
+          </div>
+          <p class="section-lead">
+            O foco e atender quem precisa manter motor e equipamento em
+            funcionamento com orientacao objetiva.
+          </p>
+        </div>
+        <div class="apps-grid">
+          <div class="app-item">Geracao de energia</div>
+          <div class="app-item">Industrial</div>
+          <div class="app-item">Maritimo</div>
+          <div class="app-item">Maquinas e equipamentos</div>
+        </div>
+      </section>
+
+      <section class="cta reveal">
+        <div>
+          <p class="eyebrow">Nao sabe qual peca pedir?</p>
+          <h2>Envie uma foto, codigo da peca ou identificacao do motor.</h2>
+        </div>
+        <a class="btn" href="https://wa.me/5591988881771">Falar com especialista</a>
+      </section>
+
+      <section class="reveal">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Avaliacoes</p>
+            <h2>Atendimento direto e confiavel</h2>
+          </div>
+          <p class="section-lead">
+            Espaco preparado para depoimentos reais dos clientes da Castro
+            Motores.
+          </p>
+        </div>
+        <div class="reviews-grid">
+          <article class="review"><div class="stars">★★★★★</div><p>Atendimento rapido e certeiro para identificar a peca correta.</p><strong>Cliente Castro Motores</strong></article>
+          <article class="review"><div class="stars">★★★★★</div><p>Equipe conhece as linhas diesel e orienta bem no orcamento.</p><strong>Avaliacao local</strong></article>
+          <article class="review"><div class="stars">★★★★★</div><p>Boa variedade de componentes e retorno agil pelo WhatsApp.</p><strong>Comprador regional</strong></article>
+        </div>
+      </section>
+
+      <section class="contact reveal" id="contato">
+        <div class="contact-info">
+          <p class="eyebrow">Localizacao</p>
+          <h2>Castro Motores em Ananindeua</h2>
+          <p>Rod. Transcoqueiro, 166A - Coqueiro, Ananindeua - PA, 66652-300</p>
+          <p>WhatsApp: <a href="https://wa.me/5591988881771">(91) 98888-1771</a></p>
+          <p>Instagram: <a href="https://www.instagram.com/castro_motores/">@castro_motores</a></p>
+        </div>
+        <iframe
+          title="Mapa Castro Motores"
+          src="https://www.google.com/maps?q=Rod.%20Transcoqueiro%2C%20166A%20-%20Coqueiro%2C%20Ananindeua%20-%20PA%2C%2066652-300&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </section>
+    </main>
+
+    <footer>
+      <div>
+        <strong>Castro Motores</strong>
+        <span>Pecas, componentes e lubrificantes para motores diesel.</span>
+      </div>
+      <a href="https://wa.me/5591988881771">Solicitar orcamento</a>
+    </footer>
+
+    <a class="whatsapp" href="https://wa.me/5591988881771">WhatsApp</a>
+
+    <script>
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.14, rootMargin: "0px 0px -50px 0px" }
+      );
+
+      document.querySelectorAll(".reveal").forEach((item, index) => {
+        item.style.transitionDelay = `${Math.min(index * 45, 260)}ms`;
+        observer.observe(item);
+      });
+    </script>
+  </body>
+</html>
